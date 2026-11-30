@@ -134,19 +134,6 @@ html {
     -webkit-font-smoothing: antialiased;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    min-height: 100%;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  html {
-    overflow-y: auto;
-    touch-action: pan-y;
-  }
-
-  body {
-    position: relative;
-    overflow-x: hidden;
-    touch-action: pan-y;
   }
 
   ::-webkit-scrollbar {

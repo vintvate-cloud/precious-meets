@@ -453,13 +453,7 @@ export function QuizPage() {
     profileResult.dimensions.preferredCity = "Delhi NCR";
     localStorage.setItem("precious_meets_latest_profile", JSON.stringify(profileResult));
 
-    // Blur any active input so iOS virtual keyboard dismisses cleanly before route change
-    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
-    }
-
     toast.success("Profile calculated! Curating your Delhi NCR tables...");
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" as any });
     navigate({ to: "/quiz/results" });
   };
 
