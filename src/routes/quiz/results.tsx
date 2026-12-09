@@ -57,6 +57,7 @@ export function QuizResultsPage() {
   const navigate = useNavigate();
   const { user, profile: authProfile, isSubscribed, subscription, activateSubscription } = useAuth();
   const [profile, setProfile] = useState<SocialProfileScores | null>(null);
+  const [isSampleProfile, setIsSampleProfile] = useState(false);
 
   // Subscription Checkout Form State
   const [name, setName] = useState(authProfile?.display_name || user?.user_metadata?.full_name || "");
@@ -166,6 +167,7 @@ export function QuizResultsPage() {
         },
         quizAnswers: [],
       };
+      setIsSampleProfile(true);
       setProfile(fallback);
     }
   }, []);
@@ -430,6 +432,22 @@ export function QuizResultsPage() {
       <Navbar />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-28 pt-28">
+        {isSampleProfile && (
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-3.5 text-xs text-foreground">
+            <div>
+              <span className="font-semibold">Sample Profile Preview:</span>{" "}
+              <span className="text-muted-foreground">
+                No completed quiz was found in this browser. Take the Discovery Quiz to see your personalized results.
+              </span>
+            </div>
+            <Link
+              to="/quiz"
+              className="shrink-0 inline-flex items-center justify-center rounded-full bg-burgundy px-4 py-1.5 text-xs font-semibold text-ivory hover:bg-burgundy/90 transition-colors"
+            >
+              Take Discovery Quiz
+            </Link>
+          </div>
+        )}
         {/* Step Progression Breadcrumb */}
         <div className="mx-auto mb-8 flex max-w-md items-center justify-center gap-3 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
           <span className="text-forest">1. Quiz Completed</span>

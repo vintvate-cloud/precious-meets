@@ -24,7 +24,7 @@ export function SosModal({ bookingId, bookingReference, triggerButton }: SosModa
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<"emergency" | "discomfort" | "harassment" | "medical" | "venue_safety">("emergency");
   const [notes, setNotes] = useState("");
-  const [shareLocation, setShareLocation] = useState(true);
+  const [shareLocation, setShareLocation] = useState(false);
   const [loading, setLoading] = useState(false);
   const [incidentResult, setIncidentResult] = useState<{
     incidentReference: string;

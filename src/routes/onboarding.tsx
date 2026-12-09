@@ -21,12 +21,25 @@ function OnboardingPage() {
   const navigate = useNavigate();
   const { user, profile } = useAuth();
   const [city, setCity] = useState("Delhi NCR");
-  const [phone, setPhone] = useState("+91 98100 12345");
+  const [phone, setPhone] = useState("");
   const [bio, setBio] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Onboarding profile saved!");
+    const digits = phone.replace(/\D/g, "").slice(-10);
+    if (digits.length !== 10) {
+      toast.error("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    try {
+      sessionStorage.setItem(
+        "pm_onboarding_draft",
+        JSON.stringify({ city, phone: digits, bio: bio.trim() })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+    toast.success("Onboarding details saved. Continuing to quiz...");
     navigate({ to: "/quiz" });
   };
 
@@ -61,8 +74,9 @@ function OnboardingPage() {
               <input
                 type="tel"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+91 98765 43210"
+                onChange={(e) => setPhone(e.target.value.replace(/[^\d+\s-]/g, ""))}
+                maxLength={15}
+                placeholder="9876543210"
                 className="mt-1 w-full rounded-md border border-input bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
               />
             </div>
@@ -73,6 +87,7 @@ function OnboardingPage() {
                 type="text"
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
+                maxLength={160}
                 placeholder="e.g. Architect loving natural wine and jazz."
                 className="mt-1 w-full rounded-md border border-input bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
               />

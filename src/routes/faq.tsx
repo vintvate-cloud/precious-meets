@@ -57,6 +57,14 @@ const FAQ_DATA: FaqItem[] = [
     tags: ["safety", "ratio", "guardian", "sos", "night"],
   },
   {
+    id: "aadhaar-verification",
+    category: "safety",
+    question: "How does Aadhaar and DigiLocker identity verification work?",
+    answer:
+      "Every guest completes government-issued identity verification (via DigiLocker or Aadhaar) before attending an experience. This ensures all members at the table are real, vetted individuals while keeping your personal details private from other guests.",
+    tags: ["aadhaar", "digilocker", "kyc", "identity", "verification", "privacy"],
+  },
+  {
     id: "misbehavior",
     category: "safety",
     question: "What happens if someone at the table behaves inappropriately?",
@@ -178,9 +186,16 @@ function FaqPage() {
 
           {/* Search Box */}
           <div className="mt-10 max-w-xl mx-auto">
+            <label
+              htmlFor="faq-search"
+              className="block text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2"
+            >
+              Search frequently asked questions
+            </label>
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <input
+                id="faq-search"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -346,16 +361,20 @@ function FaqPage() {
                 <Mail className="size-3.5 text-burgundy" />
                 <span>concierge@preciousmeets.com</span>
               </a>
-              <span className="text-black/20">•</span>
-              <a
-                href="https://wa.me/919999999999"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-forest transition-colors"
-              >
-                <MessageCircle className="size-3.5 text-forest" />
-                <span>WhatsApp Guest Concierge (10 AM to 8 PM)</span>
-              </a>
+              {import.meta.env["VITE_CONCIERGE_WHATSAPP_NUMBER"] && (
+                <>
+                  <span className="text-black/20">•</span>
+                  <a
+                    href={`https://wa.me/${import.meta.env["VITE_CONCIERGE_WHATSAPP_NUMBER"]}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-forest transition-colors"
+                  >
+                    <MessageCircle className="size-3.5 text-forest" />
+                    <span>WhatsApp Guest Concierge (10 AM to 8 PM)</span>
+                  </a>
+                </>
+              )}
             </div>
           </div>
         </div>

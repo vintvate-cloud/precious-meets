@@ -39,8 +39,16 @@ export class SosService {
       .select()
       .single();
 
-    if (error) {
+    if (error || !incident) {
       console.error("[SosService] Failed to create incident in DB:", error);
+      return {
+        success: false,
+        incidentReference,
+        emergencyHotline: "112",
+        womenHelpline: "1091",
+        message:
+          "Unable to register SOS incident in our system. Please call 112 (National Emergency Helpline) directly.",
+      };
     }
 
     // 2. Add audit event

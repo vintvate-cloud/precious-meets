@@ -160,6 +160,7 @@ export function QuizPage() {
   // Our Shared Table Agreements
   const [agreedRespect, setAgreedRespect] = useState(false);
   const [agreedCancellation, setAgreedCancellation] = useState(false);
+  const [agreedKycConsent, setAgreedKycConsent] = useState(false);
 
   // Always initialize quiz with clean empty fields for all users
   useEffect(() => {
@@ -176,6 +177,7 @@ export function QuizPage() {
     setLinkedin("");
     setAgreedRespect(false);
     setAgreedCancellation(false);
+    setAgreedKycConsent(false);
     setAadhaarFileUrl(null);
     setAadhaarFileName(null);
     setUserPhotoUrl(null);
@@ -483,8 +485,8 @@ export function QuizPage() {
           toast.error("Please upload your own photo for identity verification and table curation.");
           return;
         }
-        if (!agreedRespect || !agreedCancellation) {
-          toast.error("Please confirm both Shared Table agreements before saving your preferences.");
+        if (!agreedRespect || !agreedCancellation || !agreedKycConsent) {
+          toast.error("Please accept all required agreements and identity verification consent.");
           return;
         }
 
@@ -497,9 +499,7 @@ export function QuizPage() {
           email: email.trim(),
           instagram: instagram.trim(),
           linkedin: linkedin.trim(),
-          aadhaarFileUrl,
           aadhaarFileName: aadhaarFileName || "aadhaar_card_upload",
-          userPhotoUrl,
           userPhotoFileName: userPhotoFileName || "personal_photo",
         };
         localStorage.setItem(LOCAL_STORAGE_CONTACT_KEY, JSON.stringify(contactData));
@@ -1076,7 +1076,7 @@ export function QuizPage() {
                             <span className="text-burgundy text-xs font-bold">*</span>
                           </label>
                           <span className="text-[11px] font-mono text-muted-foreground">
-                            JPG, PNG, PDF (Max 10MB)
+                            JPG, PNG (Max 10MB) • PDF (Max 3MB)
                           </span>
                         </div>
 
@@ -1288,6 +1288,17 @@ export function QuizPage() {
                             className="mt-0.5 size-4 rounded border-border accent-burgundy shrink-0 cursor-pointer"
                           />
                           <span className="leading-snug">{SHARED_TABLE_AGREEMENTS[1].text}</span>
+                        </label>
+                        <label className="flex items-start gap-2.5 text-xs text-foreground cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={agreedKycConsent}
+                            onChange={(e) => setAgreedKycConsent(e.target.checked)}
+                            className="mt-0.5 size-4 rounded border-border accent-burgundy shrink-0 cursor-pointer"
+                          />
+                          <span className="leading-snug">
+                            I consent to Precious Meets processing my uploaded identity document and portrait solely for guest verification and safety vetting.
+                          </span>
                         </label>
                       </div>
 

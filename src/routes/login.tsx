@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
+import { supabase } from "@/lib/supabase";
 import {
   ArrowRight,
   Mail,
@@ -217,7 +218,21 @@ function LoginPage() {
                 </label>
                 <button
                   type="button"
-                  onClick={() => toast.info("Password reset instructions will be sent to your email.")}
+                  onClick={async () => {
+                    const targetEmail = email.trim();
+                    if (!targetEmail || !targetEmail.includes("@")) {
+                      toast.error("Please enter your email address above first.");
+                      return;
+                    }
+                    const { error } = await supabase.auth.resetPasswordForEmail(targetEmail, {
+                      redirectTo: `${window.location.origin}/login`,
+                    });
+                    if (error) {
+                      toast.error(error.message || "Unable to send password reset email.");
+                      return;
+                    }
+                    toast.success("If an account exists for that email, password reset instructions have been sent.");
+                  }}
                   className="text-xs text-burgundy hover:underline cursor-pointer"
                 >
                   Forgot password?

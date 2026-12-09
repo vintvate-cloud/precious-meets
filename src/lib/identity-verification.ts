@@ -30,7 +30,7 @@ export class IdentityVerificationService {
     const envVal =
       (typeof process !== "undefined" && process.env?.IDENTITY_VERIFICATION_MOCK_MODE) ||
       (import.meta as any).env?.VITE_IDENTITY_VERIFICATION_MOCK_MODE;
-    return envVal !== "false";
+    return envVal === "true";
   }
 
   /**

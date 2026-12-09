@@ -56,8 +56,8 @@ const DELHI_SUPPER = {
   dietary: ["Vegetarian", "Non-Vegetarian", "Jain Options Available"],
   session: {
     id: "sess_001",
-    startsAt: new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString(),
-    endsAt: new Date(Date.now() + 3 * 24 * 3600 * 1000 + 3 * 3600 * 1000).toISOString(),
+    startsAt: "2026-12-10T20:00:00+05:30",
+    endsAt: "2026-12-10T23:00:00+05:30",
   },
 };
 
@@ -88,6 +88,12 @@ const EXPERIENCES_MAP: Record<string, any> = {
       "Cupping Flight: 3 distinct anaerobic fermentation Arabicas",
       "Artisanal Pairing: Sourdough tartines with whipped almond butter & preserves",
     ],
+    dietary: ["Vegetarian", "Vegan"],
+    session: {
+      id: "sess_002",
+      startsAt: "2026-12-13T10:00:00+05:30",
+      endsAt: "2026-12-13T12:30:00+05:30",
+    },
   },
   "after-dark-walk-and-wine-delhi": {
     id: "exp_3",
@@ -115,8 +121,8 @@ const EXPERIENCES_MAP: Record<string, any> = {
     dietary: ["Vegetarian", "Non-Vegetarian"],
     session: {
       id: "sess_003",
-      startsAt: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString(),
-      endsAt: new Date(Date.now() + 7 * 24 * 3600 * 1000 + 3 * 3600 * 1000).toISOString(),
+      startsAt: "2026-12-12T19:00:00+05:30",
+      endsAt: "2026-12-12T22:00:00+05:30",
     },
   },
 };
@@ -290,10 +296,20 @@ function ExperienceDetailPage() {
 
               <div className="mt-4 space-y-2 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-3.5 text-forest" /> 4-course curated feast
+                  <CheckCircle2 className="size-3.5 text-forest" />{" "}
+                  {exp.slug.includes("after-dark")
+                    ? "Curated twilight walk & tapas"
+                    : exp.slug.includes("slow-coffee")
+                    ? "Artisanal pour-over & vinyl session"
+                    : "4-course curated feast"}
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="size-3.5 text-forest" /> Paired drinks included
+                  <CheckCircle2 className="size-3.5 text-forest" />{" "}
+                  {exp.slug.includes("after-dark")
+                    ? "Paired wine included"
+                    : exp.slug.includes("slow-coffee")
+                    ? "Specialty coffee & pastries included"
+                    : "Paired drinks included"}
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="size-3.5 text-forest" /> Compatibility matched seating
