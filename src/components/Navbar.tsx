@@ -1,4 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -75,19 +76,11 @@ export function Navbar() {
           }}
           className="pointer-events-auto flex w-full items-center justify-between rounded-full border border-[#C6A568]/45 py-2 pl-3.5 sm:pl-5 pr-2 text-[#35392C] shadow-[0_12px_32px_-10px_rgba(38,16,25,0.14),_0_2px_8px_-2px_rgba(105,28,53,0.06)] transition-all duration-300"
         >
-          {/* Left: Brand Monogram + Logo */}
+          {/* Left: Brand Logo */}
           <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <span className="grid size-8 place-items-center rounded-full bg-[#FCF8EE] border border-[#C6A568]/50 text-[#691C35] transition-transform duration-300 group-hover:scale-105 shadow-xs">
-                <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="8" stroke="#691C35" strokeWidth="2" />
-                  <circle cx="12" cy="12" r="3" fill="#C6A568" />
-                </svg>
-              </span>
-              <span className="font-display text-xl sm:text-2xl text-[#35392C] tracking-tight">
-                Precious<em className="text-[#691C35] not-italic font-serif"> meets</em>
-              </span>
-            </Link>
+              <Link to="/" className="flex items-center gap-2.5 group transition-transform duration-300 group-hover:scale-[1.02]">
+                <BrandLogo surface="light" size="sm" className="h-9 sm:h-10" />
+              </Link>
           </div>
 
           {/* Right Controls: Ambient City Pill + CTA Button + User Avatar + Menu Toggle Button */}

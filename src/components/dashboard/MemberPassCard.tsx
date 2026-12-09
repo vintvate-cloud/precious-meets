@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import QRCode from "qrcode";
 import {
   ShieldCheck,
@@ -113,15 +114,10 @@ export function MemberPassCard({
         {/* Card Header & Brand Watermark */}
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div className="flex items-center gap-3">
-            <div className="grid size-10 place-items-center rounded-2xl bg-gradient-to-tr from-ochre/30 to-burgundy border border-ochre/50 text-ochre shadow-inner">
-              <Ticket className="size-5" />
-            </div>
+            <BrandLogo surface="dark" size="sm" />
             <div>
               <span className="font-mono text-[10px] uppercase tracking-widest text-ochre/90 font-semibold block">
                 Official Digital Member Pass
-              </span>
-              <span className="font-display text-xl tracking-tight text-ivory">
-                Precious<em className="text-ochre not-italic font-normal">meets</em>
               </span>
             </div>
           </div>

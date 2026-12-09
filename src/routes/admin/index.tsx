@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { supabase } from "@/lib/supabase";
@@ -418,16 +419,8 @@ function AdminConsolePage() {
           {/* Top Brand Monogram */}
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <span className="grid size-8 place-items-center rounded-full bg-white/10 border border-white/15 text-[#C6A568] transition-transform duration-300 group-hover:scale-105">
-                <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="8" stroke="#FAF7F2" strokeWidth="2" />
-                  <circle cx="12" cy="12" r="3" fill="#C6A568" />
-                </svg>
-              </span>
+              <BrandLogo surface="dark" size="sm" />
               <div className="flex flex-col">
-                <span className="font-display text-lg text-white tracking-tight leading-tight">
-                  Precious<em className="text-[#C6A568] not-italic font-serif"> meets</em>
-                </span>
                 <span className="font-mono text-[9px] uppercase tracking-wider text-[#C6A568]/80 font-bold">
                   Admin Console
                 </span>
@@ -466,11 +459,10 @@ function AdminConsolePage() {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
+                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-white/10 text-white font-semibold shadow-xs"
                       : "text-white/60 hover:text-white hover:bg-white/[0.04]"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Icon className={`size-4 ${isActive ? "text-[#C6A568]" : "text-white/50"}`} />
@@ -557,11 +549,10 @@ function AdminConsolePage() {
                         setActiveTab(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium cursor-pointer ${
-                        isActive
+                      className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium cursor-pointer ${isActive
                           ? "bg-white/10 text-white font-semibold"
                           : "text-white/60 hover:text-white hover:bg-white/[0.04]"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <Icon className={`size-4 ${isActive ? "text-[#C6A568]" : "text-white/50"}`} />
@@ -655,33 +646,30 @@ function AdminConsolePage() {
                 <button
                   type="button"
                   onClick={() => setEventFilter("upcoming")}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                    eventFilter === "upcoming"
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${eventFilter === "upcoming"
                       ? "bg-[#171514] text-white shadow-xs"
                       : "border border-border/80 bg-card text-muted-foreground hover:bg-sage/40 hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   Upcoming ({events.filter((e) => e.status !== "completed").length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setEventFilter("past")}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                    eventFilter === "past"
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${eventFilter === "past"
                       ? "bg-[#171514] text-white shadow-xs"
                       : "border border-border/80 bg-card text-muted-foreground hover:bg-sage/40 hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   Concluded ({events.filter((e) => e.status === "completed").length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setEventFilter("all")}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                    eventFilter === "all"
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${eventFilter === "all"
                       ? "bg-[#171514] text-white shadow-xs"
                       : "border border-border/80 bg-card text-muted-foreground hover:bg-sage/40 hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   All ({events.length})
                 </button>
@@ -704,23 +692,21 @@ function AdminConsolePage() {
                         <div
                           key={evt.id}
                           onClick={() => setSelectedEventId(evt.id)}
-                          className={`group relative overflow-hidden rounded-2xl border p-4 transition-all duration-200 cursor-pointer ${
-                            isSelected
+                          className={`group relative overflow-hidden rounded-2xl border p-4 transition-all duration-200 cursor-pointer ${isSelected
                               ? "border-[#691C35] border-l-4 bg-[#691C35]/[0.03] shadow-md ring-1 ring-[#691C35]/20"
                               : "border-border/80 bg-card hover:border-[#691C35]/40 hover:shadow-xs"
-                          }`}
+                            }`}
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
                                 <span
-                                  className={`rounded-full px-2 py-0.5 text-[9px] font-mono uppercase font-bold flex items-center gap-1 ${
-                                    evt.status === "published"
+                                  className={`rounded-full px-2 py-0.5 text-[9px] font-mono uppercase font-bold flex items-center gap-1 ${evt.status === "published"
                                       ? "bg-forest/15 text-forest"
                                       : evt.status === "completed"
-                                      ? "bg-muted text-muted-foreground"
-                                      : "bg-ochre/15 text-ochre"
-                                  }`}
+                                        ? "bg-muted text-muted-foreground"
+                                        : "bg-ochre/15 text-ochre"
+                                    }`}
                                 >
                                   {evt.status}
                                 </span>
@@ -866,11 +852,10 @@ function AdminConsolePage() {
                   {incidents.map((inc) => (
                     <div
                       key={inc.id}
-                      className={`rounded-2xl border p-5 transition-all ${
-                        inc.status === "resolved"
+                      className={`rounded-2xl border p-5 transition-all ${inc.status === "resolved"
                           ? "border-border/60 bg-card/60 opacity-60"
                           : "border-destructive/30 bg-destructive/5"
-                      }`}
+                        }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-4">
                         <div>
@@ -998,13 +983,12 @@ function AdminConsolePage() {
                               <td className="py-3">{evt.seats.filter(Boolean).length} / 6 seats</td>
                               <td className="py-3">
                                 <span
-                                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
-                                    evt.status === "published"
+                                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${evt.status === "published"
                                       ? "bg-forest/20 text-forest"
                                       : evt.status === "completed"
-                                      ? "bg-muted text-muted-foreground"
-                                      : "bg-ochre/20 text-ochre"
-                                  }`}
+                                        ? "bg-muted text-muted-foreground"
+                                        : "bg-ochre/20 text-ochre"
+                                    }`}
                                 >
                                   {evt.status}
                                 </span>

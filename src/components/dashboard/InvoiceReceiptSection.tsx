@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useAuth } from "@/lib/auth-context";
 import {
   Receipt,
@@ -72,134 +73,132 @@ export function InvoiceReceiptSection() {
         {/* Invoice Top Header */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start border-b border-border/60 pb-8">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-display text-2xl sm:text-3xl tracking-tight text-foreground">
-                Precious<em className="text-burgundy not-italic font-normal">meets</em>
+              <div className="flex items-center gap-3">
+                <BrandLogo surface="light" size="md" />
+                <span className="rounded-full bg-forest/15 px-2.5 py-0.5 text-[10px] font-mono font-bold text-forest uppercase">
+                  Official Receipt
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Vintvate Cloud Dining Experiences Pvt. Ltd.
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                GSTIN: 07AABCV1289P1Z4 · Mehrauli Heritage Quarter, New Delhi 110030
+              </p>
+            </div>
+
+            <div className="text-left sm:text-right space-y-1">
+              <span className="font-mono text-xs font-bold text-burgundy block">
+                INVOICE #{String(memberId || "PM-8841").replace("PM-", "INV-2026-")}
               </span>
-              <span className="rounded-full bg-forest/15 px-2.5 py-0.5 text-[10px] font-mono font-bold text-forest uppercase">
-                Official Receipt
+              <span className="text-xs text-muted-foreground block">
+                Application & Payment Date: <strong className="text-foreground">{invoiceDate}</strong>
               </span>
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Vintvate Cloud Dining Experiences Pvt. Ltd.
-            </p>
-            <p className="text-[11px] text-muted-foreground">
-              GSTIN: 07AABCV1289P1Z4 · Mehrauli Heritage Quarter, New Delhi 110030
-            </p>
-          </div>
-
-          <div className="text-left sm:text-right space-y-1">
-            <span className="font-mono text-xs font-bold text-burgundy block">
-              INVOICE #{String(memberId || "PM-8841").replace("PM-", "INV-2026-")}
-            </span>
-            <span className="text-xs text-muted-foreground block">
-              Application & Payment Date: <strong className="text-foreground">{invoiceDate}</strong>
-            </span>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 border border-emerald-500/30">
-              <CheckCircle2 className="size-3.5" /> Payment Status: PAID
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 border border-emerald-500/30">
+                <CheckCircle2 className="size-3.5" /> Payment Status: PAID
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Member Billing Details */}
-        <div className="grid gap-6 sm:grid-cols-2 py-6 border-b border-border/60 text-xs">
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block mb-1">
-              Billed To (Member)
-            </span>
-            <p className="text-sm font-semibold text-foreground">{displayName}</p>
-            <p className="text-muted-foreground">{email}</p>
-            <p className="text-muted-foreground">{phone}</p>
-            <p className="text-muted-foreground">{city} Dining Circle</p>
-          </div>
-
-          <div className="sm:text-right space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block mb-1">
-              Transaction Details
-            </span>
-            <p className="text-muted-foreground">
-              Gateway Reference: <strong className="font-mono text-foreground">{paymentId}</strong>
-            </p>
-            <p className="text-muted-foreground">
-              Payment Method: <span className="font-medium text-foreground">UPI / NetBanking (Auto-Verified)</span>
-            </p>
-            <p className="text-muted-foreground">
-              Pass Validity: <strong className="text-forest">365 Days (Active)</strong>
-            </p>
-          </div>
-        </div>
-
-        {/* Line Items Table */}
-        <div className="py-6 border-b border-border/60">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-border/60 text-muted-foreground font-mono uppercase text-[10px]">
-                  <th className="pb-3 font-semibold">Description</th>
-                  <th className="pb-3 text-center font-semibold">Period</th>
-                  <th className="pb-3 text-center font-semibold">Qty</th>
-                  <th className="pb-3 text-right font-semibold">Amount (INR)</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/40">
-                <tr>
-                  <td className="py-4 pr-4">
-                    <p className="font-semibold text-foreground text-sm">
-                      Precious Meets Private Circle Pass
-                    </p>
-                    <p className="text-[11px] text-muted-foreground mt-0.5 max-w-md">
-                      Exclusive admission to 6-person curated dinners, 100% offline Aadhaar identity vetting, table host coordination, seasonal tasting pairings, and safe departure concierge.
-                    </p>
-                  </td>
-                  <td className="py-4 text-center font-mono text-muted-foreground">
-                    1 Year
-                  </td>
-                  <td className="py-4 text-center font-mono">1</td>
-                  <td className="py-4 text-right font-mono font-medium">₹1,694.07</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* Subtotal & Taxes */}
-          <div className="mt-4 flex flex-col items-end space-y-1.5 text-xs">
-            <div className="flex justify-between w-64 text-muted-foreground">
-              <span>Subtotal:</span>
-              <span className="font-mono">₹1,694.07</span>
+          {/* Member Billing Details */}
+          <div className="grid gap-6 sm:grid-cols-2 py-6 border-b border-border/60 text-xs">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block mb-1">
+                Billed To (Member)
+              </span>
+              <p className="text-sm font-semibold text-foreground">{displayName}</p>
+              <p className="text-muted-foreground">{email}</p>
+              <p className="text-muted-foreground">{phone}</p>
+              <p className="text-muted-foreground">{city} Dining Circle</p>
             </div>
-            <div className="flex justify-between w-64 text-muted-foreground">
-              <span>CGST (9%):</span>
-              <span className="font-mono">₹152.46</span>
-            </div>
-            <div className="flex justify-between w-64 text-muted-foreground">
-              <span>SGST (9%):</span>
-              <span className="font-mono">₹152.46</span>
-            </div>
-            <div className="flex justify-between w-64 pt-2 border-t border-border/80 text-sm font-bold text-foreground">
-              <span>Total Paid:</span>
-              <span className="font-mono text-burgundy text-base">₹1,999.00</span>
+
+            <div className="sm:text-right space-y-1">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block mb-1">
+                Transaction Details
+              </span>
+              <p className="text-muted-foreground">
+                Gateway Reference: <strong className="font-mono text-foreground">{paymentId}</strong>
+              </p>
+              <p className="text-muted-foreground">
+                Payment Method: <span className="font-medium text-foreground">UPI / NetBanking (Auto-Verified)</span>
+              </p>
+              <p className="text-muted-foreground">
+                Pass Validity: <strong className="text-forest">365 Days (Active)</strong>
+              </p>
             </div>
           </div>
-        </div>
 
-        {/* Invoice Footer Seal & Terms */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-muted-foreground">
-          <div className="flex items-center gap-2 text-forest font-medium">
-            <ShieldCheck className="size-4 text-forest" />
-            <span>Digital Certified Tax Invoice · No Signature Required</span>
+          {/* Line Items Table */}
+          <div className="py-6 border-b border-border/60">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-border/60 text-muted-foreground font-mono uppercase text-[10px]">
+                    <th className="pb-3 font-semibold">Description</th>
+                    <th className="pb-3 text-center font-semibold">Period</th>
+                    <th className="pb-3 text-center font-semibold">Qty</th>
+                    <th className="pb-3 text-right font-semibold">Amount (INR)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/40">
+                  <tr>
+                    <td className="py-4 pr-4">
+                      <p className="font-semibold text-foreground text-sm">
+                        Precious Meets Private Circle Pass
+                      </p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5 max-w-md">
+                        Exclusive admission to 6-person curated dinners, 100% offline Aadhaar identity vetting, table host coordination, seasonal tasting pairings, and safe departure concierge.
+                      </p>
+                    </td>
+                    <td className="py-4 text-center font-mono text-muted-foreground">
+                      1 Year
+                    </td>
+                    <td className="py-4 text-center font-mono">1</td>
+                    <td className="py-4 text-right font-mono font-medium">₹1,694.07</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Subtotal & Taxes */}
+            <div className="mt-4 flex flex-col items-end space-y-1.5 text-xs">
+              <div className="flex justify-between w-64 text-muted-foreground">
+                <span>Subtotal:</span>
+                <span className="font-mono">₹1,694.07</span>
+              </div>
+              <div className="flex justify-between w-64 text-muted-foreground">
+                <span>CGST (9%):</span>
+                <span className="font-mono">₹152.46</span>
+              </div>
+              <div className="flex justify-between w-64 text-muted-foreground">
+                <span>SGST (9%):</span>
+                <span className="font-mono">₹152.46</span>
+              </div>
+              <div className="flex justify-between w-64 pt-2 border-t border-border/80 text-sm font-bold text-foreground">
+                <span>Total Paid:</span>
+                <span className="font-mono text-burgundy text-base">₹1,999.00</span>
+              </div>
+            </div>
           </div>
 
-          <div className="text-right">
-            <span>Questions regarding this receipt? </span>
-            <a
-              href="mailto:concierge@preciousmeets.com"
-              className="text-burgundy font-semibold hover:underline"
-            >
-              concierge@preciousmeets.com
-            </a>
+          {/* Invoice Footer Seal & Terms */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-muted-foreground">
+            <div className="flex items-center gap-2 text-forest font-medium">
+              <ShieldCheck className="size-4 text-forest" />
+              <span>Digital Certified Tax Invoice · No Signature Required</span>
+            </div>
+
+            <div className="text-right">
+              <span>Questions regarding this receipt? </span>
+              <a
+                href="mailto:concierge@preciousmeets.com"
+                className="text-burgundy font-semibold hover:underline"
+              >
+                concierge@preciousmeets.com
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+      );
 }
