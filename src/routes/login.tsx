@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import {
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/login")({
   },
   head: () => ({
     meta: [
-      { title: "Sign In — Precious Meets" },
+      { title: "Sign In | Precious Meets" },
       {
         name: "description",
         content: "Sign in with your credentials to access your bookings and matched tables.",
@@ -132,9 +133,7 @@ function LoginPage() {
         {/* Top Branding */}
         <div className="relative z-10 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 group">
-            <span className="font-display text-3xl xl:text-4xl font-normal tracking-tight text-ivory">
-              Precious<em className="text-ochre not-italic">meets</em>
-            </span>
+            <BrandLogo surface="dark" size="md" />
           </Link>
         </div>
 
@@ -159,15 +158,15 @@ function LoginPage() {
       <div className="flex h-full w-full flex-col justify-between px-6 py-6 sm:px-10 lg:w-1/2 lg:px-12 xl:px-16 overflow-y-auto lg:overflow-hidden">
         {/* Top Bar */}
         <div className="flex items-center justify-between shrink-0">
-          <Link to="/" className="font-display text-2xl tracking-tight text-foreground lg:hidden">
-            Precious<em className="text-burgundy not-italic">meets</em>
-          </Link>
-          <Link
-            to="/"
-            className="text-xs font-semibold text-muted-foreground hover:text-burgundy transition-colors ml-auto"
-          >
-            ← Back to Home
-          </Link>
+            <Link to="/" className="lg:hidden">
+              <BrandLogo surface="light" size="sm" className="h-10" />
+            </Link>
+            <Link
+              to="/"
+              className="text-xs font-semibold text-muted-foreground hover:text-burgundy transition-colors ml-auto"
+            >
+              ← Back to Home
+            </Link>
         </div>
 
         {/* Center Auth Container */}

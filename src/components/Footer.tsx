@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function Footer() {
   return (
@@ -6,17 +7,17 @@ export function Footer() {
       <div className="mx-auto max-w-5xl">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link to="/" className="font-display text-3xl">
-              Precious<em className="text-burgundy not-italic font-normal">meets</em>
-            </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Curated dinners, unhurried coffee meets, and sunset walks for thoughtful people across Delhi NCR.
-            </p>
-            <div className="mt-6 flex items-center gap-3">
-              <span className="label-mono rounded-full bg-sage/60 px-3.5 py-1 text-xs text-forest border border-forest/20">
-                Delhi NCR
-              </span>
-            </div>
+              <Link to="/" className="inline-block">
+                <BrandLogo surface="light" size="lg" className="h-16 sm:h-20" />
+              </Link>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Curated dinners, unhurried coffee meets, and sunset walks for thoughtful people across Delhi NCR.
+              </p>
+              <div className="mt-6 flex items-center gap-3">
+                <span className="label-mono rounded-full bg-sage/60 px-3.5 py-1 text-xs text-forest border border-forest/20">
+                  Delhi NCR
+                </span>
+              </div>
           </div>
 
           <div>
@@ -24,7 +25,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link to="/philosophy" className="text-muted-foreground hover:text-burgundy font-medium">
-                  Philosophy & Women Safety
+                  The Philosophy
                 </Link>
               </li>
               <li>

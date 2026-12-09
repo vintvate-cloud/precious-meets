@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { BrandLogo } from "@/components/BrandLogo";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { supabase } from "@/lib/supabase";
@@ -32,7 +33,7 @@ import {
 export const Route = createFileRoute("/dashboard/")({
   head: () => ({
     meta: [
-      { title: "Member Dashboard — Precious Meets" },
+      { title: "Member Dashboard | Precious Meets" },
       {
         name: "description",
         content: "Curated member dashboard for verified meets and table passes.",
@@ -283,18 +284,10 @@ export function DashboardPage() {
       {/* ========================================================================= */}
       <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 xl:w-72 flex-col justify-between bg-[#151212] text-white border-r border-white/10 z-30 p-5 selection:bg-[#691C35]/40">
         <div className="space-y-6">
-          {/* Top Brand Monogram */}
+          {/* Top Brand Logo */}
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <span className="grid size-8 place-items-center rounded-full bg-white/10 border border-white/15 text-[#C6A568] transition-transform duration-300 group-hover:scale-105">
-                <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="8" stroke="#FAF7F2" strokeWidth="2" />
-                  <circle cx="12" cy="12" r="3" fill="#C6A568" />
-                </svg>
-              </span>
-              <span className="font-display text-xl text-white tracking-tight">
-                Precious<em className="text-[#C6A568] not-italic font-serif"> meets</em>
-              </span>
+              <BrandLogo surface="dark" size="sm" />
             </Link>
           </div>
 
@@ -327,11 +320,10 @@ export function DashboardPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as DashboardTab)}
-                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
+                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-all duration-200 cursor-pointer ${isActive
                       ? "bg-[#691C35] text-white font-semibold shadow-sm"
                       : "text-white/70 hover:bg-white/[0.06] hover:text-white"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <Icon className={`size-4 ${isActive ? "text-[#C6A568]" : "text-white/60"}`} />
@@ -339,9 +331,8 @@ export function DashboardPage() {
                   </div>
 
                   {tab.badge && (
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                      isActive ? "bg-white text-[#691C35]" : "bg-[#C6A568] text-[#151212]"
-                    }`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${isActive ? "bg-white text-[#691C35]" : "bg-[#C6A568] text-[#151212]"
+                      }`}>
                       {tab.badge}
                     </span>
                   )}
@@ -394,30 +385,30 @@ export function DashboardPage() {
       {/* 2. MOBILE TOP BAR & NAVIGATION                                            */}
       {/* ========================================================================= */}
       <div className="lg:hidden sticky top-0 z-30 bg-[#151212] text-white px-4 py-3 border-b border-white/10 flex items-center justify-between">
-        <Link to="/" className="font-display text-lg text-white tracking-tight">
-          Precious<em className="text-[#C6A568] not-italic font-serif"> meets</em>
-        </Link>
+          <Link to="/" className="inline-flex items-center">
+            <BrandLogo surface="dark" size="sm" className="h-8" />
+          </Link>
 
-        <div className="flex items-center gap-2">
-          {isAdmin && (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E5C17D] text-[#151212] font-semibold text-[11px]"
+          <div className="flex items-center gap-2">
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E5C17D] text-[#151212] font-semibold text-[11px]"
+              >
+                <ShieldCheck className="size-3.5" />
+                <span>Admin</span>
+              </Link>
+            )}
+            <span className="font-mono text-[11px] text-[#C6A568] bg-white/10 px-2.5 py-1 rounded-full">
+              {memberId}
+            </span>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="grid size-8 place-items-center rounded-lg bg-white/10 text-white"
             >
-              <ShieldCheck className="size-3.5" />
-              <span>Admin</span>
-            </Link>
-          )}
-          <span className="font-mono text-[11px] text-[#C6A568] bg-white/10 px-2.5 py-1 rounded-full">
-            {memberId}
-          </span>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="grid size-8 place-items-center rounded-lg bg-white/10 text-white"
-          >
-            {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-          </button>
-        </div>
+              {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
+          </div>
       </div>
 
       {/* Mobile Drawer Menu */}
@@ -446,9 +437,8 @@ export function DashboardPage() {
                   setActiveTab(tab.id as DashboardTab);
                   setMobileMenuOpen(false);
                 }}
-                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs ${
-                  isActive ? "bg-[#691C35] text-white font-semibold" : "text-white/70 hover:bg-white/[0.06]"
-                }`}
+                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs ${isActive ? "bg-[#691C35] text-white font-semibold" : "text-white/70 hover:bg-white/[0.06]"
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon className="size-4" />
@@ -478,7 +468,7 @@ export function DashboardPage() {
             <div className="flex items-center gap-2.5">
               <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-semibold text-[#E5C17D]">Admin Session Preview</span>
-              <span className="hidden sm:inline text-white/50 font-mono text-[11px]">— Logged in as Administrator</span>
+              <span className="hidden sm:inline text-white/50 font-mono text-[11px]">· Logged in as Administrator</span>
             </div>
             <Link
               to="/admin"

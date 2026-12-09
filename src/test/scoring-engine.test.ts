@@ -4,15 +4,20 @@ import { calculateSocialProfile, calculateGroupCompatibility } from "@/lib/scori
 describe("Social Scoring Engine", () => {
   it("computes dynamic archetype and dimensions for a high-energy catalyst", () => {
     const catalystAnswers = {
-      q1: "catalyst",
-      q2: "energized",
-      q3: 85,
-      q4: "playful_banter",
-      q5: 60,
-      q6: ["food_wine", "music_subcultures"],
-      q7: "explorer",
-      q8: "vegetarian",
-      q9: "8_people",
+      q1: ["meaningful_friendships", "interesting_conversations"],
+      q2: "natural_connector",
+      q3: 3,
+      q4: "spirited_debate",
+      q5: "exploring_neighbourhood",
+      q6: ["food_restaurants", "music_live"],
+      q7: ["Warm", "Curious", "Energetic"],
+      q8: ["laughed_properly", "everyone_included"],
+      q9: ["comfortable_independent"],
+      q11: ["delhi", "gurugram"],
+      q12: "vegetarian",
+      q13: "no_allergies",
+      q14: "may_drink",
+      q15: ["nothing_at_present"],
     };
 
     const result = calculateSocialProfile(catalystAnswers);
@@ -28,15 +33,20 @@ describe("Social Scoring Engine", () => {
 
   it("computes distinct archetype for a deep introspective philosopher", () => {
     const philosopherAnswers = {
-      q1: "observer",
-      q2: "drained",
-      q3: 20,
-      q4: "philosophy",
-      q5: 10, // zero tolerance for small talk
-      q6: ["philosophy_psych", "literature_cinema"],
-      q7: "reflective",
-      q8: "vegetarian",
-      q9: "4_people",
+      q1: ["interesting_conversations"],
+      q2: "listener_first",
+      q3: 1, // zero tolerance for small talk
+      q4: "ask_what_led_them",
+      q5: "bookstore_cafe",
+      q6: ["people_psychology", "books_writing"],
+      q7: ["Thoughtful", "Calm", "Observant"],
+      q8: ["memorable_conversation", "learned_something_new"],
+      q9: ["welcome_call", "host_introduction"],
+      q11: ["delhi"],
+      q12: "vegetarian",
+      q13: "no_allergies",
+      q14: "alcohol_free_table",
+      q15: ["quieter_setting"],
     };
 
     const result = calculateSocialProfile(philosopherAnswers);
@@ -53,15 +63,20 @@ describe("Social Scoring Engine", () => {
 
   it("computes distinct archetype for an adventurous explorer", () => {
     const explorerAnswers = {
-      q1: "contributor",
-      q2: "fulfilled_balanced",
-      q3: 60,
-      q4: "travel_observations",
-      q5: 50,
-      q6: ["food_wine", "design_architecture", "tech_ai", "music_subcultures"],
-      q7: "explorer",
-      q8: "omnivore_adventurous",
-      q9: "6_people",
+      q1: ["refreshing_break", "thoughtfully_hosted_dinners"],
+      q2: "one_or_two_first",
+      q3: 3,
+      q4: "share_respectfully",
+      q5: "exploring_neighbourhood",
+      q6: ["food_restaurants", "art_architecture", "science_tech", "music_live"],
+      q7: ["Adventurous", "Curious", "Open"],
+      q8: ["learned_something_new", "met_someone_again"],
+      q9: ["clear_instructions"],
+      q11: ["flexible_ncr"],
+      q12: "non_vegetarian",
+      q13: "no_allergies",
+      q14: "no_preference",
+      q15: ["nothing_at_present"],
     };
 
     const result = calculateSocialProfile(explorerAnswers);
