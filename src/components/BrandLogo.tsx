@@ -18,6 +18,21 @@ export function BrandLogo({
   size = "md",
   className,
 }: BrandLogoProps) {
+  const logoContent = (
+    <span className="inline-flex items-center gap-2 select-none">
+      <img
+        src="/pm-logo-icon.png"
+        alt="Precious Meets icon"
+        className={cn(SIZE_CLASSES[size], "object-contain")}
+      />
+      <img
+        src="/pm-logo-wordmark.png"
+        alt="Precious Meets"
+        className={cn(SIZE_CLASSES[size], "object-contain translate-y-0.5 -ml-1")}
+      />
+    </span>
+  );
+
   if (surface === "dark") {
     return (
       <span
@@ -26,25 +41,11 @@ export function BrandLogo({
           className
         )}
       >
-        <img
-          src="/precious-meets-logo.jpg"
-          alt="Precious Meets — Every Meet Matters"
-          className={cn(SIZE_CLASSES[size], "object-contain mix-blend-multiply select-none")}
-        />
+        {logoContent}
       </span>
     );
   }
 
-  return (
-    <img
-      src="/precious-meets-logo.jpg"
-      alt="Precious Meets — Every Meet Matters"
-      className={cn(
-        SIZE_CLASSES[size],
-        "object-contain mix-blend-multiply select-none",
-        className
-      )}
-    />
-  );
+  return <span className={cn("inline-flex items-center", className)}>{logoContent}</span>;
 }
 
