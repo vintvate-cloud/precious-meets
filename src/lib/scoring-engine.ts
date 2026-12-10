@@ -395,8 +395,6 @@ export function calculateSocialProfile(answers: UserQuizAnswers): SocialProfileS
         Math.max(92, Math.round(92 + ((curiosity * 3 + conversationDepth * 2 + socialEnergy) % 8)))
       );
 
-      const quizAnswers = generateQuizAnswerRecords(answers);
-
       return {
         algorithmVersion: "v1.0.0",
         archetype: {
