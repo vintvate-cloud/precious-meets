@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
 import { QUIZ_QUESTIONS, SHARED_TABLE_AGREEMENTS, type QuizQuestion } from "@/lib/quiz-data";
 import { calculateSocialProfile } from "@/lib/scoring-engine";
+import { setPendingKycFiles } from "@/lib/pending-kyc-memory";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
   ArrowLeft,
@@ -502,6 +503,10 @@ export function QuizPage() {
           aadhaarFileName: aadhaarFileName || "aadhaar_card_upload",
           userPhotoFileName: userPhotoFileName || "personal_photo",
         };
+        setPendingKycFiles({
+          aadhaarFileUrl,
+          userPhotoUrl,
+        });
         localStorage.setItem(LOCAL_STORAGE_CONTACT_KEY, JSON.stringify(contactData));
 
         // Store real applicant contact and calculated social compatibility profile

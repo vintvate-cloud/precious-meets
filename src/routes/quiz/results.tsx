@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { consumePendingKycFiles } from "@/lib/pending-kyc-memory";
 import { useEffect, useState } from "react";
 import { type SocialProfileScores } from "@/lib/scoring-engine";
 import { useAuth } from "@/lib/auth-context";
@@ -173,6 +174,10 @@ export function QuizResultsPage() {
   }, []);
 
   useEffect(() => {
+    const pendingFiles = consumePendingKycFiles();
+    if (pendingFiles.aadhaarFileUrl) setAadhaarFileUrl(pendingFiles.aadhaarFileUrl);
+    if (pendingFiles.userPhotoUrl) setUserPhotoUrl(pendingFiles.userPhotoUrl);
+
     // Check saved contact from quiz first
     const savedContact = localStorage.getItem("precious_meets_user_contact");
     if (savedContact) {
