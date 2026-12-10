@@ -240,16 +240,62 @@ export function calculateSocialProfile(answers: UserQuizAnswers): SocialProfileS
     // --------------------------------------------------------------------------
     // ARCHETYPE CLASSIFICATION (8 Distinct Personas)
     // --------------------------------------------------------------------------
-    let archetypeTitle = "The Curious Flâneur";
-    let archetypeDescription =
-      "You balance thoughtful observation with warm conversation, drawn to authentic stories and hidden creative corners.";
-    let keyTraits = ["Observant", "Culture Enthusiast", "Unhurried Listener"];
-    let seatingSynergy =
-      "The quintessential table chameleon; harmonizes naturally across any group composition with easy grace and unhurried charm.";
-    let conversationalGift =
-      "You read the room with subtle wisdom and find authentic common ground with companions from every walk of life.";
-    let idealAmbience =
-      "Artisanal supper club with a curated heritage menu, warm candlelight, soft vinyl acoustics, and eclectic kindred spirits.";
+      const quizAnswers = generateQuizAnswerRecords(answers);
+
+      // Dynamic sentiment & behavioral synthesis from all recorded quiz answers
+      const allText = quizAnswers
+        .map((q) => (Array.isArray(q.answer) ? q.answer.join(" ") : String(q.answer ?? "")))
+        .join(" ")
+        .toLowerCase();
+
+      const sentimentModifiers: Record<string, string[]> = {
+        socialEnergy: ["Radiant", "Magnetic", "Spirited", "Warm-Hearted"],
+        conversationDepth: ["Reflective", "Soulful", "Philosophical", "Thoughtful"],
+        playfulness: ["Witty", "Playful", "Lively", "Quick-Silver"],
+        curiosity: ["Inquisitive", "Observant", "Curious", "Wide-Eyed"],
+        adventure: ["Bold", "Daring", "Restless", "Free-Spirited"],
+      };
+
+      const roleNouns: Record<string, string[]> = {
+        socialEnergy: ["Catalyst", "Host", "Connector", "Spark"],
+        conversationDepth: ["Philosopher", "Storyteller", "Confidant", "Listener"],
+        playfulness: ["Raconteur", "Jester", "Alchemist", "Spark"],
+        curiosity: ["Flâneur", "Explorer", "Polymath", "Chronicler"],
+        adventure: ["Voyager", "Pioneer", "Epicurean", "Wanderer"],
+      };
+
+      const rankedDims = (
+        [
+          ["socialEnergy", socialEnergy],
+          ["conversationDepth", conversationDepth],
+          ["playfulness", playfulness],
+          ["curiosity", curiosity],
+          ["adventure", adventure],
+        ] as Array<[string, number]>
+      ).sort((a, b) => b[1] - a[1]);
+
+      const topDim = rankedDims[0]?.[0] ?? "curiosity";
+      const secondDim = rankedDims[1]?.[0] ?? "conversationDepth";
+      const answerHash = quizAnswers.reduce((acc, q) => acc + String(q.answer).length, 0);
+
+      const modList = sentimentModifiers[topDim] ?? sentimentModifiers["curiosity"]!;
+      const nounList = roleNouns[secondDim] ?? roleNouns["conversationDepth"]!;
+      const dynamicModifier = modList[answerHash % modList.length]!;
+      const dynamicNoun = nounList[(answerHash + sharedInterests.length) % nounList.length]!;
+
+      const topInterest = sharedInterests[0] ?? "meaningful conversation";
+      const secondInterest = sharedInterests[1] ?? "shared discovery";
+
+      let archetypeTitle = `The ${dynamicModifier} ${dynamicNoun}`;
+      let archetypeDescription = `Shaped by your ${rankedDims[0]?.[1] ?? 75}% ${topDim.replace(/([A-Z])/g, " $1").toLowerCase()} and ${rankedDims[1]?.[1] ?? 70}% ${secondDim.replace(/([A-Z])/g, " $1").toLowerCase()}, you bring a distinct presence drawn to ${topInterest.toLowerCase()} and ${secondInterest.toLowerCase()}.`;
+      let keyTraits = [
+        dynamicModifier,
+        topInterest.split("&")[0]?.trim() || "Curious",
+        allText.includes("listen") || conversationDepth > 75 ? "Deep Listener" : "Engaging Presence",
+      ];
+      let seatingSynergy = `Pairs best with guests who appreciate ${topInterest.toLowerCase()} and ${secondDim.replace(/([A-Z])/g, " $1").toLowerCase()}-driven dialogue.`;
+      let conversationalGift = `You naturally steer table conversations toward ${topInterest.toLowerCase()} while keeping the energy ${socialEnergy > 70 ? "vibrant and inclusive" : "grounded and unhurried"}.`;
+      let idealAmbience = `An intimate ${preferredCity} gathering centered around ${topInterest.toLowerCase()} with ${socialEnergy > 70 ? "lively" : "warm, unhurried"} pacing.`;
 
     // 1. The Radiant Catalyst (High Social Energy + High Playfulness)
     if (socialEnergy >= 68 && playfulness >= 65) {
