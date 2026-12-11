@@ -206,11 +206,10 @@ function Statement() {
             return (
               <span
                 key={lIdx}
-                className={`block w-full ${
-                  line.isBurgundyItalic
-                    ? "italic font-serif text-[#C6A568] pt-1 sm:pt-2"
-                    : "text-[#F8F2E7]"
-                } ${lIdx === 0 ? "sm:whitespace-nowrap" : ""}`}
+                className={`block w-full ${line.isBurgundyItalic
+                  ? "italic font-serif text-[#C6A568] pt-1 sm:pt-2"
+                  : "text-[#F8F2E7]"
+                  } ${lIdx === 0 ? "sm:whitespace-nowrap" : ""}`}
               >
                 {words.map((word, wIdx) => (
                   <span
@@ -996,14 +995,14 @@ function How() {
 
 function CuratedGallerySection() {
   return (
-    <section className="relative w-full pt-14 pb-8 bg-[#261019] text-[#F8F2E7] overflow-hidden">
+    <section className="relative w-full pt-24 sm:pt-16 pb-12 sm:pb-8 bg-[#261019] text-[#F8F2E7] overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(105,28,53,0.34)_0%,_transparent_70%)]" />
       {/* Testimonial Section Header */}
       <div className="relative z-10 max-w-4xl mx-auto text-center mb-6 px-4">
         <p className="label-mono mb-2 text-[#C6A568] font-semibold uppercase tracking-widest text-xs">
           Voices from the Table
         </p>
-        <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-[#F8F2E7] leading-tight">
+        <h2 className="font-display text-3xl sm:text-5xl md:text-6xl text-[#F8F2E7] leading-tight">
           What happens when <em className="text-[#C6A568]">strangers break bread.</em>
         </h2>
       </div>
@@ -1128,14 +1127,14 @@ function Index() {
     const lenis = reduce
       ? null
       : new Lenis({
-          duration: 1.0,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          orientation: "vertical",
-          gestureOrientation: "vertical",
-          smoothWheel: true,
-          wheelMultiplier: 1.0,
-          touchMultiplier: 1.0,
-        });
+        duration: 1.0,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+        smoothWheel: true,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.0,
+      });
 
     let rafCallback: ((time: number) => void) | null = null;
     if (lenis) {
@@ -1245,94 +1244,94 @@ function Index() {
       );
 
       if (document.querySelector("[data-geo]")) {
-      // Geometry storytelling (Architectural dinner table based on reference image)
-      gsap.set("[data-geo-text='0']", { opacity: 1, y: 0 });
-      gsap.set("[data-geo-text='1']", { opacity: 0, y: 30 });
-      gsap.set("[data-geo-text='2']", { opacity: 0, y: 30 });
+        // Geometry storytelling (Architectural dinner table based on reference image)
+        gsap.set("[data-geo-text='0']", { opacity: 1, y: 0 });
+        gsap.set("[data-geo-text='1']", { opacity: 0, y: 30 });
+        gsap.set("[data-geo-text='2']", { opacity: 0, y: 30 });
 
-      // Initial state of chairs, plates, and cutlery
-      // Seat 0 (YOU): starts slightly pulled back, opacity 1
-      gsap.set("[data-chair='0']", { y: -35 });
-      gsap.set("[data-you-badge]", { opacity: 1, scale: 1 });
-      gsap.set("[data-plate='0']", { opacity: 1, scale: 1 });
-      gsap.set("[data-cutlery='0']", { opacity: 1, scale: 1, transformOrigin: "center center" });
+        // Initial state of chairs, plates, and cutlery
+        // Seat 0 (YOU): starts slightly pulled back, opacity 1
+        gsap.set("[data-chair='0']", { y: -35 });
+        gsap.set("[data-you-badge]", { opacity: 1, scale: 1 });
+        gsap.set("[data-plate='0']", { opacity: 1, scale: 1 });
+        gsap.set("[data-cutlery='0']", { opacity: 1, scale: 1, transformOrigin: "center center" });
 
-      // Seats 1 to 5: start retracted outward, faint opacity
-      [1, 2, 3, 4, 5].forEach((id) => {
-        gsap.set(`[data-chair='${id}']`, { y: -50, opacity: 0.15 });
-        gsap.set(`[data-plate='${id}']`, { opacity: 0, scale: 0.4, transformOrigin: "center center" });
-        gsap.set(`[data-cutlery='${id}']`, { opacity: 0, scale: 0.4, transformOrigin: "center center" });
-      });
+        // Seats 1 to 5: start retracted outward, faint opacity
+        [1, 2, 3, 4, 5].forEach((id) => {
+          gsap.set(`[data-chair='${id}']`, { y: -50, opacity: 0.15 });
+          gsap.set(`[data-plate='${id}']`, { opacity: 0, scale: 0.4, transformOrigin: "center center" });
+          gsap.set(`[data-cutlery='${id}']`, { opacity: 0, scale: 0.4, transformOrigin: "center center" });
+        });
 
-      gsap.set("[data-table-center]", { opacity: 0.4 });
-      gsap.set("[data-table-caption]", { opacity: 0.4 });
+        gsap.set("[data-table-center]", { opacity: 0.4 });
+        gsap.set("[data-table-caption]", { opacity: 0.4 });
 
-      const g = gsap.timeline({
-        scrollTrigger: {
-          trigger: "[data-geo]",
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.1,
-        },
-      });
+        const g = gsap.timeline({
+          scrollTrigger: {
+            trigger: "[data-geo]",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.1,
+          },
+        });
 
-      // Phase 1 (0 -> 1): "You, somewhere in Delhi."
-      // Seat 0 (YOU) slides smoothly in to table, quote gains presence
-      g.to("[data-chair='0']", { y: 0, duration: 1.0, ease: "power2.out" }, 0.1)
-        .to("[data-table-center]", { opacity: 0.75, duration: 0.8 }, 0.2);
+        // Phase 1 (0 -> 1): "You, somewhere in Delhi."
+        // Seat 0 (YOU) slides smoothly in to table, quote gains presence
+        g.to("[data-chair='0']", { y: 0, duration: 1.0, ease: "power2.out" }, 0.1)
+          .to("[data-table-center]", { opacity: 0.75, duration: 0.8 }, 0.2);
 
-      // Phase 2 (1 -> 2): "Five others, just as new here."
-      // Frame 0 -> Frame 1. Other chairs slide in radially from perimeter into place.
-      g.to("[data-geo-text='0']", { opacity: 0, y: -26, duration: 0.3 }, 0.95)
-        .to("[data-geo-text='1']", { opacity: 1, y: 0, duration: 0.35 }, 1.25);
+        // Phase 2 (1 -> 2): "Five others, just as new here."
+        // Frame 0 -> Frame 1. Other chairs slide in radially from perimeter into place.
+        g.to("[data-geo-text='0']", { opacity: 0, y: -26, duration: 0.3 }, 0.95)
+          .to("[data-geo-text='1']", { opacity: 1, y: 0, duration: 0.35 }, 1.25);
 
-      [1, 2, 4, 5].forEach((id, idx) => {
-        g.to(`[data-chair='${id}']`, {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-        }, 1.1 + idx * 0.08);
+        [1, 2, 4, 5].forEach((id, idx) => {
+          g.to(`[data-chair='${id}']`, {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: "power2.out",
+          }, 1.1 + idx * 0.08);
 
-        g.to(`[data-plate='${id}']`, {
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          ease: "back.out(1.5)",
-        }, 1.3 + idx * 0.08);
+          g.to(`[data-plate='${id}']`, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            ease: "back.out(1.5)",
+          }, 1.3 + idx * 0.08);
 
-        g.to(`[data-cutlery='${id}']`, {
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          ease: "back.out(1.5)",
-        }, 1.34 + idx * 0.08);
-      });
+          g.to(`[data-cutlery='${id}']`, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            ease: "back.out(1.5)",
+          }, 1.34 + idx * 0.08);
+        });
 
-      // Phase 3 (2 -> 3): "One table. One empty chair. Sunday, 7 PM."
-      // Frame 1 -> Frame 2. Seat 3 (the empty chair) slides into place.
-      g.to("[data-geo-text='1']", { opacity: 0, y: -26, duration: 0.3 }, 2.05)
-        .to("[data-geo-text='2']", { opacity: 1, y: 0, duration: 0.35 }, 2.3)
-        .to("[data-chair='3']", {
-          y: 0,
-          opacity: 1,
-          duration: 0.95,
-          ease: "power2.out",
-        }, 2.15)
-        .to("[data-plate='3']", {
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          ease: "back.out(1.5)",
-        }, 2.35)
-        .to("[data-cutlery='3']", {
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          ease: "back.out(1.5)",
-        }, 2.38)
-        .to("[data-table-center]", { opacity: 1, duration: 0.6 }, 2.2)
-        .to("[data-table-caption]", { opacity: 1, duration: 0.6 }, 2.3);
+        // Phase 3 (2 -> 3): "One table. One empty chair. Sunday, 7 PM."
+        // Frame 1 -> Frame 2. Seat 3 (the empty chair) slides into place.
+        g.to("[data-geo-text='1']", { opacity: 0, y: -26, duration: 0.3 }, 2.05)
+          .to("[data-geo-text='2']", { opacity: 1, y: 0, duration: 0.35 }, 2.3)
+          .to("[data-chair='3']", {
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            ease: "power2.out",
+          }, 2.15)
+          .to("[data-plate='3']", {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            ease: "back.out(1.5)",
+          }, 2.35)
+          .to("[data-cutlery='3']", {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            ease: "back.out(1.5)",
+          }, 2.38)
+          .to("[data-table-center]", { opacity: 1, duration: 0.6 }, 2.2)
+          .to("[data-table-caption]", { opacity: 1, duration: 0.6 }, 2.3);
       }
 
       // Footer Parallax Background
@@ -1407,16 +1406,16 @@ function Index() {
       <Footer />
 
       {/* Persistent On-Page Floating Safety SOS Button */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
         <SosModal
           triggerButton={
             <button
               type="button"
               aria-label="24/7 Safety SOS & Host Escort"
-              className="flex items-center gap-2 rounded-full bg-[#691C35] hover:bg-[#5F7045] text-[#F8F2E7] px-4 py-3 text-xs font-bold shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer border border-[#C6A568]/80"
+              className="flex items-center gap-2 rounded-full bg-[#691C35] hover:bg-[#5F7045] text-[#F8F2E7] p-3 sm:px-4 sm:py-3 text-xs font-bold shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer border border-[#C6A568]/80"
             >
               <ShieldAlert className="size-4 animate-pulse text-[#C6A568]" />
-              <span>24/7 Safety SOS</span>
+              <span className="hidden sm:inline">24/7 Safety SOS</span>
             </button>
           }
         />

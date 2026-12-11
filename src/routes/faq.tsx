@@ -223,11 +223,10 @@ function FaqPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`rounded-full px-4 py-2 text-xs font-medium tracking-tight transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#171514] text-white shadow-xs scale-102"
-                      : "bg-white/80 border border-black/5 text-foreground/75 hover:bg-black/5 hover:text-foreground"
-                  }`}
+                  className={`rounded-full px-4 py-2 text-xs font-medium tracking-tight transition-all cursor-pointer ${active
+                    ? "bg-[#171514] text-white shadow-xs scale-102"
+                    : "bg-white/80 border border-black/5 text-foreground/75 hover:bg-black/5 hover:text-foreground"
+                    }`}
                 >
                   {cat.label}
                 </button>
@@ -271,20 +270,18 @@ function FaqPage() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <span
-                          className={`font-display text-lg sm:text-xl md:text-2xl leading-snug tracking-tight transition-colors ${
-                            isOpen ? "text-burgundy" : "text-foreground group-hover:text-burgundy"
-                          }`}
+                          className={`font-display text-lg sm:text-xl md:text-2xl leading-snug tracking-tight transition-colors ${isOpen ? "text-burgundy" : "text-foreground group-hover:text-burgundy"
+                            }`}
                         >
                           {faq.question}
                         </span>
                       </div>
 
                       <span
-                        className={`shrink-0 size-8 sm:size-9 rounded-full flex items-center justify-center border transition-all duration-200 mt-0.5 ${
-                          isOpen
-                            ? "bg-burgundy text-white border-burgundy scale-105"
-                            : "border-black/10 text-foreground/70 group-hover:border-burgundy group-hover:text-burgundy"
-                        }`}
+                        className={`shrink-0 size-8 sm:size-9 rounded-full flex items-center justify-center border transition-all duration-200 mt-0.5 ${isOpen
+                          ? "bg-burgundy text-white border-burgundy scale-105"
+                          : "border-black/10 text-foreground/70 group-hover:border-burgundy group-hover:text-burgundy"
+                          }`}
                       >
                         {isOpen ? (
                           <Minus className="size-3.5 sm:size-4" />
@@ -383,16 +380,16 @@ function FaqPage() {
       <Footer />
 
       {/* Persistent On-Page Floating Safety SOS Button */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
         <SosModal
           triggerButton={
             <button
               type="button"
               aria-label="24/7 Safety SOS & Host Escort"
-              className="flex items-center gap-2 rounded-full bg-red-700 hover:bg-red-800 text-white px-4 py-3 text-xs font-bold shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer border border-red-500/50"
+              className="flex items-center gap-2 rounded-full bg-red-700 hover:bg-red-800 text-white p-3 sm:px-4 sm:py-3 text-xs font-bold shadow-2xl transition-all hover:scale-105 active:scale-95 cursor-pointer border border-red-500/50"
             >
               <ShieldAlert className="size-4 animate-pulse text-white" />
-              <span>24/7 Safety SOS</span>
+              <span className="hidden sm:inline">24/7 Safety SOS</span>
             </button>
           }
         />
