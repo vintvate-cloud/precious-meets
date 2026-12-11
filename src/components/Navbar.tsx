@@ -79,7 +79,7 @@ export function Navbar() {
           {/* Left: Brand Logo */}
           <div className="flex items-center gap-3">
               <Link to="/" className="flex items-center gap-2.5 group transition-transform duration-300 group-hover:scale-[1.02]">
-                <BrandLogo surface="light" size="sm" className="h-9 sm:h-10" />
+                <BrandLogo surface="light" size="md" showIcon={false} className="h-10 sm:h-11" />
               </Link>
           </div>
 

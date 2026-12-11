@@ -1244,6 +1244,7 @@ function Index() {
         gsap.from(el, { y: 60, opacity: 0, duration: 1.2, ease, scrollTrigger: { trigger: el, start: "top 85%" } }),
       );
 
+      if (document.querySelector("[data-geo]")) {
       // Geometry storytelling (Architectural dinner table based on reference image)
       gsap.set("[data-geo-text='0']", { opacity: 1, y: 0 });
       gsap.set("[data-geo-text='1']", { opacity: 0, y: 30 });
@@ -1332,6 +1333,7 @@ function Index() {
         }, 2.38)
         .to("[data-table-center]", { opacity: 1, duration: 0.6 }, 2.2)
         .to("[data-table-caption]", { opacity: 1, duration: 0.6 }, 2.3);
+      }
 
       // Footer Parallax Background
       gsap.to("[data-footer-bg]", {
@@ -1397,7 +1399,8 @@ function Index() {
         <Collage />
         <DoorGreetings />
         <ConversationStarters />
-        <Geometry />
+        {/* "Every friend was once a stranger" section hidden for now — kept in code (see Geometry()) for future use */}
+        {/* <Geometry /> */}
         <How />
         <CuratedGallerySection />
       </main>

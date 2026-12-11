@@ -567,7 +567,7 @@ export function QuizPage() {
                 onClick={() => navigate({ to: "/" })}
                 className="transition-opacity hover:opacity-80 cursor-pointer"
               >
-                <BrandLogo surface="light" size="sm" className="h-9" />
+                <BrandLogo surface="light" size="md" showIcon={false} className="h-11" />
               </button>
               <div className="flex items-center gap-4">
                 <span className="label-mono text-xs text-muted-foreground flex items-center gap-1.5">

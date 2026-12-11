@@ -61,13 +61,15 @@ export const QuizTableLeftFlank: React.FC<QuizTableLeftFlankProps> = ({
         {/* ------------------------------------------------------------- */}
         <g id="tall-candle-left" className="origin-bottom">
           {/* ForeignObject to place our reactive physics CandleFlame */}
-          <foreignObject x="84" y="24" width="40" height="64">
+          <foreignObject x="83" y="41" width="40" height="40" style={{ overflow: "visible" }}>
+            <div style={{ width: 40, height: 40, display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
             <CandleFlame
               size={24}
               direction={direction}
               triggerKey={currentIndex}
               isLit={true}
             />
+            </div>
           </foreignObject>
 
           {/* Candle Body: Long slender ivory taper */}

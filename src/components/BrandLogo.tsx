@@ -4,6 +4,8 @@ interface BrandLogoProps {
   /** Use "light" on ivory/cream/white surfaces, "dark" on dark/burgundy surfaces */
   surface?: "light" | "dark";
   size?: "sm" | "md" | "lg";
+  /** Show the PM monogram icon next to the wordmark */
+  showIcon?: boolean;
   className?: string;
 }
 
@@ -16,19 +18,20 @@ const SIZE_CLASSES: Record<NonNullable<BrandLogoProps["size"]>, string> = {
 export function BrandLogo({
   surface = "light",
   size = "md",
+  showIcon = true,
   className,
 }: BrandLogoProps) {
   const logoContent = (
     <span className="inline-flex items-center gap-2 select-none">
-      <img
+      {showIcon && (<img
         src="/pm-logo-icon.png"
         alt="Precious Meets icon"
         className={cn(SIZE_CLASSES[size], "object-contain")}
-      />
+      />)}
       <img
         src="/pm-logo-wordmark.png"
         alt="Precious Meets"
-        className={cn(SIZE_CLASSES[size], "object-contain translate-y-0.5 -ml-1")}
+        className={cn(SIZE_CLASSES[size], "object-contain translate-y-0.5", showIcon && "-ml-1")}
       />
     </span>
   );
