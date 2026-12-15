@@ -570,10 +570,6 @@ export function QuizPage() {
                 <BrandLogo surface="light" size="md" showIcon={false} className="h-11" />
               </button>
               <div className="flex items-center gap-4">
-                <span className="label-mono text-xs text-muted-foreground flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-amber-500 animate-pulse inline-block shadow-xs" />
-                  {isContactStep ? "Seat Ready • Final Step" : `${currentIndex + 1} of ${QUIZ_QUESTIONS.length}`}
-                </span>
                 <button
                   type="button"
                   onClick={handleReset}
