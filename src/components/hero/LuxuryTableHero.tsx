@@ -13,14 +13,24 @@ export function LuxuryTableHero() {
       data-luxury-hero
       className="relative w-full h-[100dvh] min-h-[620px] max-h-[1080px] flex flex-col justify-start overflow-hidden select-none bg-[#261019]"
     >
-      {/* Full-bleed intimate fine-dining close-up photograph */}
+      {/* Mobile Hero Image — fits full image without cropping */}
+      <img
+        src="/hero-mobile-dinner.jpg"
+        alt="Six strangers laughing and clinking wine glasses around a candlelit fine-dining table"
+        loading="eager"
+        decoding="async"
+        draggable={false}
+        className="block sm:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+      />
+
+      {/* Desktop Full-bleed intimate fine-dining close-up photograph */}
       <img
         src={heroLuxuryDinner}
         alt="Six strangers laughing and clinking wine glasses around a candlelit fine-dining table"
         loading="eager"
         decoding="async"
         draggable={false}
-        className="absolute inset-0 size-full object-cover object-[50%_54%] sm:object-[50%_50%] pointer-events-none"
+        className="hidden sm:block absolute inset-0 size-full object-cover object-[50%_50%] pointer-events-none"
       />
 
       {/* Smooth architectural headroom scrim so typography reads crisply above guests */}

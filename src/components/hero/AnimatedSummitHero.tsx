@@ -76,15 +76,13 @@ export function AnimatedSummitHero() {
         {/* Animated Carousel Header (Slides Upwards) */}
         <div className="relative h-12 sm:h-14 md:h-18 lg:h-20 w-full overflow-hidden flex flex-col items-center justify-start">
           <div
-            className={`w-full flex flex-col items-center ${
-              headlineStage === 0
+            className={`w-full flex flex-col items-center ${headlineStage === 0
                 ? "transition-none"
                 : "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            }`}
+              }`}
             style={{
-              transform: `translateY(${
-                headlineStage === 0 ? "0%" : headlineStage === 1 ? "-33.333%" : "-66.666%"
-              })`,
+              transform: `translateY(${headlineStage === 0 ? "0%" : headlineStage === 1 ? "-33.333%" : "-66.666%"
+                })`,
             }}
           >
             {/* Slide 0: Six strangers. One table. (Initial Wander) */}
@@ -122,15 +120,13 @@ export function AnimatedSummitHero() {
         {/* Animated Carousel Subtitle (Slides Upwards in sync) */}
         <div className="relative h-10 sm:h-11 w-full max-w-md md:max-w-lg mt-2 sm:mt-2.5 overflow-hidden flex flex-col items-center justify-start">
           <div
-            className={`w-full flex flex-col items-center ${
-              headlineStage === 0
+            className={`w-full flex flex-col items-center ${headlineStage === 0
                 ? "transition-none"
                 : "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            }`}
+              }`}
             style={{
-              transform: `translateY(${
-                headlineStage === 0 ? "0%" : headlineStage === 1 ? "-33.333%" : "-66.666%"
-              })`,
+              transform: `translateY(${headlineStage === 0 ? "0%" : headlineStage === 1 ? "-33.333%" : "-66.666%"
+                })`,
             }}
           >
             {/* Subtitle 0 */}
